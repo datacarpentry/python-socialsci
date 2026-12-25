@@ -158,10 +158,9 @@ A common use of the boxplot is to compare the statistical variations across a se
 
 The variables can be an independent series or columns of a Dataframe using the Pandas plot method
 
-```
+```python
 df.boxplot(by ='village',column=['buildings_in_compound'])
 ```
-{:.language-python}
 
 ![](fig/boxplot1.png){alt='png'}
 
