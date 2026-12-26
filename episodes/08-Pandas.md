@@ -71,6 +71,17 @@ We are going to read in our SN7577.tab file. Although this is a tab delimited fi
 df_SN7577 = pd.read_csv("SN7577.tab", sep='\t')
 ```
 
+When opening your own text files, pandas reads UTF-8 by default. If you see a
+`UnicodeDecodeError`, check the export settings of the application that wrote
+the file. You can export it again as UTF-8, or pass its known encoding to
+`read_csv()`. For example, for a comma-separated file saved as Windows-1252:
+
+```python
+pd.read_csv("my_data.csv", encoding="cp1252")
+```
+
+Set `sep` separately if your file uses tabs or another separator.
+
 :::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Exercise
