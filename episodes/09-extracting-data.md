@@ -201,6 +201,30 @@ df_SN7577_some_rows = df_SN7577.loc[range(0, len(df_SN7577), 100),['Q1', 'Q2', '
 df_SN7577_some_rows
 ```
 
+## Updating selected rows
+
+Use `.loc[row_filter, column_name]` to update selected values in the
+original DataFrame. For example, set the score for each row in group A
+to 5.
+
+```python
+example = pd.DataFrame({"group": ["A", "B", "A"], "score": [1, 3, 2]})
+```
+
+If you write `example[example["group"] == "A"]["score"] = 5`, you first
+select a temporary DataFrame and then assign to it. In pandas 3, this
+raises a warning and leaves the original scores unchanged. With
+`.loc`, select the rows and the column in the same operation.
+
+```python
+example.loc[example["group"] == "A", "score"] = 5
+print(example["score"].tolist())
+```
+
+```output
+[5, 3, 5]
+```
+
 ## Sampling
 
 Pandas does have a `sample` method which allows you to extract a sample of the records from the Dataframe.
